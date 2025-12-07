@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Титульное страхование</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .demo-container {
+      width: 900px;
+      height: 900px;
+      resize: both;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+      min-width: 280px;
+      min-height: 250px;
+      max-width: 100%;
+    }
+
+    .banner {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(145deg, #0c1929 0%, #0f172a 50%, #0a1628 100%);
+      color: white;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      container-type: size;
+    }
+
+    /* Свечение */
+    .banner::after {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -20%;
+      width: 60%;
+      height: 80%;
+      background: radial-gradient(ellipse, rgba(34, 197, 94, 0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: clamp(12px, 5cqmin, 40px);
+    }
+
+    /* Верхняя часть */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: clamp(8px, 3cqmin, 24px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: clamp(6px, 2cqmin, 14px);
+    }
+
+    .logo-icon {
+      width: clamp(28px, 10cqmin, 56px);
+      height: clamp(28px, 10cqmin, 56px);
+      background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+      border-radius: clamp(6px, 2cqmin, 14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(34, 197, 94, 0.4);
+    }
+
+    .logo-icon svg {
+      width: 60%;
+      height: 60%;
+      fill: white;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: clamp(11px, 4cqmin, 18px);
+      color: rgba(255,255,255,0.95);
+      letter-spacing: -0.02em;
+    }
+
+    .warning-badge {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: clamp(4px, 1.5cqmin, 10px) clamp(8px, 2.5cqmin, 16px);
+      border-radius: 100px;
+      font-size: clamp(9px, 3cqmin, 13px);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Основной контент */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Увеличены размеры шрифтов для лучшей читаемости на маленьких размерах */
+    .headline {
+      font-size: clamp(16px, 7cqmin, 44px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: clamp(6px, 2cqmin, 20px);
+    }
+
+    .headline .highlight {
+      color: #fbbf24;
+      padding: 0 2px;
+    }
+
+    .subheadline {
+      font-size: clamp(11px, 3.5cqmin, 18px);
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.4;
+      margin-bottom: clamp(10px, 3cqmin, 24px);
+      font-weight: 400;
+    }
+
+    /* Блок гарантии сделан более заметным и компактным */
+    .guarantee-block {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(34, 197, 94, 0.05) 100%);
+      border: 1.5px solid rgba(34, 197, 94, 0.4);
+      border-radius: clamp(10px, 3cqmin, 18px);
+      padding: clamp(10px, 3cqmin, 22px);
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 3cqmin, 20px);
+      margin-bottom: clamp(10px, 3cqmin, 24px);
+    }
+
+    .guarantee-percent {
+      font-size: clamp(28px, 12cqmin, 72px);
+      font-weight: 900;
+      color: #22c55e;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      text-shadow: 0 0 30px rgba(34, 197, 94, 0.5);
+    }
+
+    .guarantee-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .guarantee-main {
+      font-size: clamp(12px, 4cqmin, 20px);
+      font-weight: 700;
+      color: white;
+      line-height: 1.2;
+    }
+
+    .guarantee-sub {
+      font-size: clamp(10px, 3cqmin, 15px);
+      color: rgba(255,255,255,0.6);
+      font-weight: 500;
+    }
+
+    /* Нижняя часть */
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(10px, 3cqmin, 20px);
+      margin-top: auto;
+    }
+
+    /* Кнопка увеличена для лучшей видимости */
+    .cta-button {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: white;
+      border: none;
+      padding: clamp(10px, 3.5cqmin, 18px) clamp(16px, 5cqmin, 36px);
+      border-radius: clamp(8px, 2cqmin, 12px);
+      font-size: clamp(12px, 4cqmin, 17px);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 25px rgba(34, 197, 94, 0.4);
+      white-space: nowrap;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 35px rgba(34, 197, 94, 0.5);
+    }
+
+    .seller-note {
+      font-size: clamp(10px, 3cqmin, 14px);
+      color: rgba(255,255,255,0.6);
+      text-align: right;
+      line-height: 1.3;
+    }
+
+    .seller-note strong {
+      color: rgba(255,255,255,0.9);
+      display: block;
+    }
+
+    /* Адаптация для вертикального формата с сохранением крупного текста */
+    @container (max-aspect-ratio: 7/10) {
+      .content-wrapper {
+        padding: clamp(14px, 5cqmin, 36px);
+      }
+
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: clamp(6px, 2cqmin, 12px);
+      }
+
+      .headline {
+        font-size: clamp(18px, 8cqw, 36px);
+      }
+
+      .guarantee-block {
+        flex-direction: column;
+        text-align: center;
+        padding: clamp(14px, 4cqmin, 28px);
+      }
+
+      .guarantee-percent {
+        font-size: clamp(40px, 18cqw, 80px);
+      }
+
+      .guarantee-text {
+        align-items: center;
+      }
+
+      .guarantee-main {
+        font-size: clamp(14px, 5cqw, 22px);
+      }
+
+      .bottom-bar {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .cta-button {
+        width: 100%;
+        padding: clamp(14px, 4cqmin, 20px) clamp(20px, 6cqmin, 40px);
+        font-size: clamp(14px, 5cqw, 18px);
+      }
+
+      .seller-note {
+        text-align: center;
+      }
+    }
+
+    /* Горизонтальный компактный режим (400x300) */
+    @container (min-aspect-ratio: 1.2/1) and (max-height: 400px) {
+      .content-wrapper {
+        padding: clamp(12px, 5cqmin, 28px);
+      }
+
+      .subheadline {
+        display: none;
+      }
+
+      .main-content {
+        flex-direction: row;
+        align-items: center;
+        gap: clamp(12px, 4cqmin, 24px);
+      }
+
+      .headline {
+        font-size: clamp(15px, 6cqh, 28px);
+        margin-bottom: 0;
+        flex: 1;
+      }
+
+      .guarantee-block {
+        margin-bottom: 0;
+        flex-shrink: 0;
+        flex-direction: column;
+        text-align: center;
+        padding: clamp(10px, 3cqmin, 20px);
+      }
+
+      .guarantee-percent {
+        font-size: clamp(32px, 14cqh, 56px);
+      }
+
+      .guarantee-main {
+        font-size: clamp(10px, 3.5cqh, 16px);
+      }
+
+      .guarantee-sub {
+        font-size: clamp(9px, 3cqh, 13px);
+      }
+    }
+
+    /* Крупный квадратный формат (900x900) */
+    @container (min-width: 600px) and (min-height: 600px) {
+      .content-wrapper {
+        padding: clamp(32px, 6cqmin, 56px);
+      }
+
+      .headline {
+        font-size: clamp(36px, 6cqmin, 52px);
+        margin-bottom: clamp(16px, 3cqmin, 28px);
+      }
+
+      .subheadline {
+        font-size: clamp(16px, 2.5cqmin, 22px);
+        margin-bottom: clamp(20px, 4cqmin, 36px);
+        max-width: 85%;
+      }
+
+      .guarantee-block {
+        padding: clamp(20px, 3.5cqmin, 36px);
+        gap: clamp(16px, 3cqmin, 28px);
+      }
+
+      .guarantee-percent {
+        font-size: clamp(56px, 10cqmin, 88px);
+      }
+
+      .guarantee-main {
+        font-size: clamp(18px, 3cqmin, 26px);
+      }
+
+      .guarantee-sub {
+        font-size: clamp(14px, 2.5cqmin, 18px);
+      }
+
+      .cta-button {
+        padding: clamp(16px, 2.5cqmin, 24px) clamp(32px, 5cqmin, 56px);
+        font-size: clamp(16px, 2.5cqmin, 20px);
+      }
+
+      .seller-note {
+        font-size: clamp(13px, 2cqmin, 17px);
+      }
+    }
+
+    .resize-hint {
+      color: rgba(255,255,255,0.4);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <p class="resize-hint">Потяните за правый нижний угол баннера, чтобы изменить размер</p>
+  
+  <div class="demo-container">
+    <div class="banner">
+      <div class="content-wrapper">
+        <div class="top-bar">
+          <div class="logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            </div>
+            <span class="logo-text">Титульное страхование</span>
+          </div>
+          <div class="warning-badge">Важно знать</div>
+        </div>
+
+        <div class="main-content">
+          <div>
+            <h1 class="headline">
+              Боитесь <span class="highlight">«схемы Долиной»</span>?
+            </h1>
+            <p class="subheadline">
+              Титульное страхование защищает от несправедливого решения суда и мошенничества при покупке квартиры
+            </p>
+          </div>
+
+          <div class="guarantee-block">
+            <div class="guarantee-percent">100%</div>
+            <div class="guarantee-text">
+              <span class="guarantee-main">Возврат стоимости</span>
+              <span class="guarantee-sub">Полис оплатит продавец</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-bar">
+          <button class="cta-button">Оформить защиту</button>
+          <div class="seller-note">
+            <strong>Выгодно обеим сторонам</strong>
+            Ускоряет сделку
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
